@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Local downloaded media & generated reports
+data/
+*.mp4
+*.webm
+*.info.json
+
+# Env / secrets
+.env
+.env.*

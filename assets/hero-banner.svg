@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="insta-reel-pipeline">
+  <rect width="1200" height="320" rx="12" fill="#111315"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="#26292e"/>
+
+  <!-- Minimal top accent bar -->
+  <rect x="64" y="56" width="36" height="3" rx="1.5" fill="#e5e7eb"/>
+
+  <!-- Left: Title & subtitle -->
+  <text x="64" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5" fill="#f3f4f6">insta-reel-pipeline</text>
+  <text x="64" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" fill="#9ca3af">Instagram Reels &#8594; native AI analysis via MCP</text>
+
+  <!-- Subtle metadata tags -->
+  <g transform="translate(64, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#d1d5db">
+    <rect x="0" y="0" width="112" height="30" rx="6" fill="#181b1f" stroke="#2b2f36"/>
+    <text x="56" y="20" text-anchor="middle">0 API keys</text>
+
+    <rect x="124" y="0" width="90" height="30" rx="6" fill="#181b1f" stroke="#2b2f36"/>
+    <text x="169" y="20" text-anchor="middle">yt-dlp</text>
+
+    <rect x="226" y="0" width="96" height="30" rx="6" fill="#181b1f" stroke="#2b2f36"/>
+    <text x="274" y="20" text-anchor="middle">MCP 2.x</text>
+
+    <rect x="334" y="0" width="114" height="30" rx="6" fill="#181b1f" stroke="#2b2f36"/>
+    <text x="391" y="20" text-anchor="middle">local-first</text>
+  </g>
+
+  <!-- Right: understated geometric pipeline motif -->
+  <g transform="translate(830, 88)" stroke="#3f444c" stroke-width="1.5" fill="none">
+    <!-- Vertical reel frame -->
+    <rect x="0" y="0" width="68" height="112" rx="8" fill="#16191d" stroke="#525866"/>
+    <polygon points="28,46 28,66 44,56" fill="#d1d5db" stroke="none"/>
+    <line x1="16" y1="92" x2="52" y2="92" stroke="#3f444c" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Connector -->
+    <line x1="78" y1="56" x2="108" y2="56"/>
+    <polyline points="103,51 109,56 103,61"/>
+
+    <!-- JSON node -->
+    <rect x="118" y="24" width="64" height="64" rx="8" fill="#16191d" stroke="#525866"/>
+    <text x="150" y="62" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#d1d5db" stroke="none">{ }</text>
+
+    <!-- Connector -->
+    <line x1="192" y1="56" x2="222" y2="56"/>
+    <polyline points="217,51 223,56 217,61"/>
+
+    <!-- Minimal bar chart -->
+    <rect x="232" y="24" width="68" height="64" rx="8" fill="#16191d" stroke="#525866"/>
+    <rect x="247" y="60" width="8" height="16" rx="1.5" fill="#6b7280" stroke="none"/>
+    <rect x="262" y="48" width="8" height="28" rx="1.5" fill="#9ca3af" stroke="none"/>
+    <rect x="277" y="38" width="8" height="38" rx="1.5" fill="#e5e7eb" stroke="none"/>
+
+    <!-- Subtle caption beneath -->
+    <text x="34" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#6b7280" stroke="none">.mp4</text>
+    <text x="150" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#6b7280" stroke="none">metadata</text>
+    <text x="266" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#6b7280" stroke="none">report</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="insta-reel-pipeline architecture">
+  <rect width="1200" height="220" rx="12" fill="#111315"/>
+  <rect x="0.5" y="0.5" width="1199" height="219" rx="11.5" fill="none" stroke="#26292e"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(48, 48)">
+    <rect width="234" height="124" rx="8" fill="#16191d" stroke="#2b2f36"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#6b7280">01</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f3f4f6">Manifest</text>
+    <text x="24" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ca3af">reels_manifest.json</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <g stroke="#4b5563" stroke-width="1.5" fill="none">
+    <line x1="294" y1="110" x2="326" y2="110"/>
+    <polyline points="320,104 327,110 320,116"/>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(338, 48)">
+    <rect width="234" height="124" rx="8" fill="#16191d" stroke="#2b2f36"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#6b7280">02</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f3f4f6">Download</text>
+    <text x="24" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ca3af">yt-dlp &#8594; .mp4 + .json</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <g stroke="#4b5563" stroke-width="1.5" fill="none">
+    <line x1="584" y1="110" x2="616" y2="110"/>
+    <polyline points="610,104 617,110 610,116"/>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(628, 48)">
+    <rect width="234" height="124" rx="8" fill="#16191d" stroke="#4b5563"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#9ca3af">03</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f3f4f6">MCP + Host AI</text>
+    <text x="24" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#d1d5db">native video read (no key)</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <g stroke="#4b5563" stroke-width="1.5" fill="none">
+    <line x1="874" y1="110" x2="906" y2="110"/>
+    <polyline points="900,104 907,110 900,116"/>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(918, 48)">
+    <rect width="234" height="124" rx="8" fill="#16191d" stroke="#2b2f36"/>
+    <text x="24" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#6b7280">04</text>
+    <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f3f4f6">Scorecard</text>
+    <text x="24" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ca3af">profile_report.md</text>
+  </g>
+</svg>

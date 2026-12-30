@@ -1,0 +1,9 @@
+# insta-reel-pipeline
+
+> API-key-free Instagram Reels → native multimodal AI analysis pipeline & MCP 2.x server.
+
+## Docs for AI Agents
+- [Installation & Workflow Guide](llms-install.md): Zero-clone `uvx` MCP setup for Antigravity, Claude Code, Claude Desktop, and Cursor, plus the end-to-end profile analysis workflow.
+- [Reel Analysis Template](prompts/reel_analysis.md): Standard Markdown structure required for `save_reel_analysis` and category aggregation.
+- [Example Scorecard Report](examples/sample_report.md): Sample output from `generate_profile_report`.
+- [README](README.md): Human-readable overview, copy-paste prompt, architecture, and CLI reference.

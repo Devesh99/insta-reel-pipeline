@@ -1,0 +1,25 @@
+[project]
+name = "insta-reel-pipeline"
+version = "0.1.0"
+description = "API-key-free Instagram Reels download, metadata, aggregation, and native-AI MCP analysis pipeline."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0.0",
+    "yt-dlp>=2026.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+insta-reel-pipeline-mcp = "insta_reel_pipeline.mcp_server:main"
+insta-reel-pipeline = "insta_reel_pipeline.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insta_reel_pipeline"]
