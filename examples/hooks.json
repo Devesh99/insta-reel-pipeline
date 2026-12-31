@@ -1,0 +1,18 @@
+{
+  "a": {
+    "reach": 1600,
+    "duration_s": 35,
+    "avg_watch_s": 14,
+    "likes": 96,
+    "sends": 12,
+    "window_hours": 48
+  },
+  "b": {
+    "reach": 1200,
+    "duration_s": 35,
+    "avg_watch_s": 17.5,
+    "likes": 84,
+    "sends": 15,
+    "window_hours": 48
+  }
+}

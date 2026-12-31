@@ -11,137 +11,154 @@ from .downloader import default_data_dir, normalize_handle
 
 def _reel_link(entry: dict[str, Any]) -> str:
     rid = entry["id"]
-    url = entry.get("url")
-    return f"[`{rid}`]({url})" if url else f"`{rid}`"
+    # Avoid carrying tracking parameters or untrusted Markdown from downloaded metadata.
+    return f"[`{rid}`](https://www.instagram.com/reel/{rid}/)" if entry.get("url") else f"`{rid}`"
+
+
+def _number(value: int | float | None, suffix: str = "") -> str:
+    return f"{value:,}{suffix}" if value is not None else "—"
+
+
+def _group_table(title: str, rows: list[dict[str, Any]], key: str) -> list[str]:
+    if not rows:
+        return []
+    lines = [
+        f"| {title} | Reels | With views | Median views | Avg views | With rate | Avg rate |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in rows:
+        lines.append(
+            f"| {row[key]} | {row['count']} | {row.get('views_count', row['count'])} | "
+            f"{_number(row.get('median_views'))} | {_number(row['avg_views'])} | "
+            f"{row.get('engagement_count', row['count'])} | {_number(row['avg_eng_rate'], '%')} |"
+        )
+    return [*lines, ""]
+
+
+def _ranking(title: str, rows: list[dict[str, Any]]) -> list[str]:
+    if not rows:
+        return []
+    lines = [
+        f"## {title}",
+        "",
+        "| Reel | Date | Seconds | Opening | Views | Likes | Comments | Rate | Category |",
+        "|---|---|---:|---|---:|---:|---:|---:|---|",
+    ]
+    for row in rows:
+        lines.append(
+            f"| {_reel_link(row)} | {row['date'] or '—'} | {_number(row.get('duration_s'))} | "
+            f"{row.get('hook') or '—'} | {_number(row['views'])} | {_number(row['likes'])} | "
+            f"{_number(row['comments'])} | {_number(row['eng_rate'], '%')} | {row['category']} |"
+        )
+    return [*lines, ""]
 
 
 def render_markdown_report(stats: dict[str, Any], display_name: str | None = None) -> str:
-    """Render aggregated profile statistics into a clean, shareable Markdown report."""
+    """Render a shareable scorecard with explicit denominators and testable next steps."""
     profile = display_name or f"@{stats['profile']}"
     overall = stats["overall"]
-    by_cat = stats.get("by_category", [])
-    top_views = stats.get("top_10_by_views", [])
-    bottom_views = stats.get("bottom_5_by_views", [])
-    top_eng = stats.get("top_5_by_engagement", [])
-
-    # Exclude unanalyzed/unknown buckets and prefer n >= 2 categories so single outliers don't skew takeaways.
-    real_cats = [c for c in by_cat if c["category"] not in {"unanalyzed", "unknown"}]
-    benchmark_cats = [c for c in real_cats if c["count"] >= 2] or real_cats
-    best_reach_cat = max(benchmark_cats, key=lambda c: c["avg_views"]) if benchmark_cats else None
-    best_eng_cat = max(benchmark_cats, key=lambda c: c["avg_eng_rate"]) if benchmark_cats else None
-
-    cadence = stats.get("reels_per_week")
-    date_label = stats.get("date_range") or "N/A"
-    if cadence:
-        date_label = f"{date_label} (~{cadence} reels/week)"
-
+    coverage = stats.get("coverage", {})
+    total = stats["total_reels"]
     lines = [
         f"# Instagram Reels Scorecard: {profile}",
         "",
-        "> Generated with [`insta-reel-pipeline`](https://github.com/Devesh99/insta-reel-pipeline) — **0 API keys, 0 cloud bills.**",
-        "",
-        "## Overview",
-        "",
-        "| Metric | Value |",
-        "|---|---:|",
-        f"| **Reels analyzed** | {stats['analyzed_reels']} / {stats['total_reels']} |",
-        f"| **Date range** | {date_label} |",
-        f"| **Total views** | {overall['total_views']:,} |",
-        f"| **Avg / Median views** | {overall['avg_views']:,} / {overall['median_views']:,} |",
-        f"| **Min / Max views** | {overall['min_views']:,} / {overall['max_views']:,} |",
-        f"| **Total likes / comments** | {overall['total_likes']:,} / {overall['total_comments']:,} |",
-        f"| **Overall engagement rate** | **{overall['engagement_rate_pct']}%** |",
+        f"{stats['analyzed_reels']} of {total} reels have a saved analysis.",
         "",
     ]
+    if not total:
+        return "\n".join(lines) + "Add reel URLs and rebuild the metadata summary to start a scorecard.\n"
 
-    if best_reach_cat or best_eng_cat:
-        lines.append("## Quick Takeaways")
-        lines.append("")
-        if best_reach_cat:
-            lines.append(
-                f"- **Top Discovery Category:** `{best_reach_cat['category']}` "
-                f"(avg **{best_reach_cat['avg_views']:,} views**, {best_reach_cat['avg_comments']} avg comments, n={best_reach_cat['count']})"
-            )
-        if best_eng_cat:
-            lines.append(
-                f"- **Highest Loyalty / Engagement:** `{best_eng_cat['category']}` "
-                f"(**{best_eng_cat['avg_eng_rate']}%** avg engagement, n={best_eng_cat['count']})"
-            )
-        if overall["avg_views"] and overall["median_views"]:
-            skew = (
-                "outlier-driven (a few hits lift the average)"
-                if overall["avg_views"] > overall["median_views"] * 1.15
-                else "consistent across the catalog"
-            )
-            lines.append(
-                f"- **Distribution:** {skew} (avg {overall['avg_views']:,} vs. median {overall['median_views']:,})."
-            )
-        lines.append("")
+    date_label = stats.get("date_range") or "—"
+    cadence = stats.get("reels_per_week")
+    if cadence is not None:
+        date_label += f" (~{cadence} reels/week)"
 
-    if by_cat:
-        lines.extend(
-            [
-                "## Performance by Category",
+    def total_for(name: str) -> str:
+        return _number(overall[f"total_{name}"] if coverage.get(name, total) else None)
+
+    lines.extend([
+        "## Overview",
+        "",
+        "| Metric | Value | Reels included |",
+        "|---|---:|---:|",
+        f"| Date range | {date_label} | {coverage.get('dates', total)} |",
+        f"| Median length | {_number(overall.get('median_duration_s'), ' s')} | {coverage.get('duration', 0)} |",
+        f"| Total views | {total_for('views')} | {coverage.get('views', total)} |",
+        f"| Median / mean views | {_number(overall['median_views'])} / {_number(overall['avg_views'])} "
+        f"| {coverage.get('views', total)} |",
+        f"| Total likes | {total_for('likes')} | {coverage.get('likes', total)} |",
+        f"| Total comments | {total_for('comments')} | {coverage.get('comments', total)} |",
+        f"| Public engagement rate | {_number(overall['engagement_rate_pct'], '%')} "
+        f"| {coverage.get('engagement', total)} |",
+        "",
+        "The overall rate divides likes plus comments by views across reels with all three measurements. "
+        "View summaries and rankings require positive views. A dash marks an unavailable figure.",
+        "",
+    ])
+    if stats.get("next_tests"):
+        lines.extend(["## What to test next", ""])
+        lines.extend(f"{i}. {test}" for i, test in enumerate(stats["next_tests"], 1))
+        lines.extend([
+            "",
+            "> Change one element at a time. Post age, audience and topic can all affect these comparisons. "
+            "Public counts alone cannot measure retention or show why a reel spread.",
+            "",
+        ])
+
+    by_hook, by_duration = stats.get("by_hook", []), stats.get("by_duration", [])
+    if by_hook or by_duration:
+        lines.extend(["## Opening and length", ""])
+        if by_hook:
+            lines.extend([
+                "The opening label uses the first recorded sentence’s punctuation or an explicit note "
+                "that there was no spoken hook. Unclear entries are omitted.",
                 "",
-                "| Category | Reels | Avg Views | Avg Likes | Avg Comments | Avg Eng % |",
-                "|---|---:|---:|---:|---:|---:|",
-            ]
-        )
-        for c in by_cat:
-            lines.append(
-                f"| `{c['category']}` | {c['count']} | {c['avg_views']:,} | "
-                f"{c['avg_likes']} | {c['avg_comments']} | {c['avg_eng_rate']}% |"
-            )
-        lines.append("")
+            ])
+        lines.extend(_group_table("Opening", by_hook, "hook"))
+        lines.extend(_group_table("Runtime", by_duration, "duration_band"))
 
-    if top_views:
-        lines.extend(
-            [
-                "## Top 10 Reels by Views",
-                "",
-                "| # | Reel | Date | Views | Likes | Comments | Eng % | Category |",
-                "|---:|---|---|---:|---:|---:|---:|---|",
-            ]
-        )
-        for i, r in enumerate(top_views, 1):
-            lines.append(
-                f"| {i} | {_reel_link(r)} | {r['date']} | {r['views']:,} | "
-                f"{r['likes']} | {r['comments']} | {r['eng_rate']}% | `{r['category']}` |"
-            )
-        lines.append("")
+    categories = stats.get("by_category", [])
+    if categories:
+        lines.extend(["## Performance by category", ""])
+        candidates = [
+            row for row in categories
+            if row["category"] not in {"unanalyzed", "unknown"} and row.get("views_count", row["count"]) >= 2
+            and row.get("median_views") is not None
+        ]
+        if candidates:
+            candidates.sort(key=lambda row: row["median_views"], reverse=True)
+            best = candidates[0]
+            if len(candidates) == 1 or best["median_views"] > candidates[1]["median_views"]:
+                note = (
+                    "Only this category had at least two observed view counts."
+                    if len(candidates) == 1
+                    else "This comparison requires at least two observed view counts per category."
+                )
+                lines.extend([
+                    f"**Top Discovery Category:** `{best['category']}` had "
+                    f"{best['median_views']:,} median views (n={best['views_count']}). {note}",
+                    "",
+                ])
+        lines.extend(_group_table("Category", categories, "category"))
+        lines.extend([
+            "Group rates average individual reel percentages. Compare the sample sizes before drawing conclusions.",
+            "",
+        ])
 
-    if top_eng:
-        lines.extend(
-            [
-                "## Top 5 Reels by Engagement Rate",
-                "",
-                "| Reel | Date | Views | Likes | Comments | Eng % | Category |",
-                "|---|---|---:|---:|---:|---:|---|",
-            ]
-        )
-        for r in top_eng:
-            lines.append(
-                f"| {_reel_link(r)} | {r['date']} | {r['views']:,} | "
-                f"{r['likes']} | {r['comments']} | **{r['eng_rate']}%** | `{r['category']}` |"
-            )
-        lines.append("")
-
-    if bottom_views:
-        lines.extend(
-            [
-                "## Bottom 5 Reels by Views",
-                "",
-                "| Reel | Date | Views | Likes | Comments | Eng % | Category |",
-                "|---|---|---:|---:|---:|---:|---|",
-            ]
-        )
-        for r in bottom_views:
-            lines.append(
-                f"| {_reel_link(r)} | {r['date']} | {r['views']:,} | "
-                f"{r['likes']} | {r['comments']} | {r['eng_rate']}% | `{r['category']}` |"
-            )
-        lines.append("")
-
+    most = stats.get("top_10_by_views", [])
+    lines.extend(_ranking("Most views", most))
+    rates = stats.get("top_5_by_engagement", [])
+    lines.extend(_ranking("Highest public engagement rates", rates))
+    if rates:
+        smallest = min(row["views"] for row in rates)
+        lines.extend([
+            f"With {smallest:,} views, just one more interaction changes a rate by "
+            f"{100 / smallest:.3g} percentage points.",
+            "",
+        ])
+    shown = {row["id"] for row in most}
+    least = [row for row in stats.get("bottom_5_by_views", []) if row["id"] not in shown]
+    lines.extend(_ranking("Fewest views outside the top list", least))
     return "\n".join(lines).rstrip() + "\n"
 
 

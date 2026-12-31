@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" fill="none">
+  <title>Illustrated presenter in a lamplit room</title>
+  <defs>
+    <linearGradient id="room" x2="1" y2=".5">
+      <stop stop-color="#211923"/><stop offset=".59" stop-color="#42272a"/><stop offset="1" stop-color="#84492f"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffde89"/><stop offset=".35" stop-color="#ffab57" stop-opacity=".6"/><stop offset="1" stop-color="#ff8734" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x2=".9" y2=".4">
+      <stop stop-color="#ed8f44"/><stop offset=".4" stop-color="#ffdf8b"/><stop offset="1" stop-color="#ffb24e"/>
+    </linearGradient>
+    <linearGradient id="skin" x2="1" y2=".1">
+      <stop stop-color="#773638"/><stop offset=".35" stop-color="#bb5f49"/><stop offset=".81" stop-color="#e38a5f"/><stop offset="1" stop-color="#ffb477"/>
+    </linearGradient>
+    <linearGradient id="neck" x2=".9" y2=".2">
+      <stop stop-color="#48212c"/><stop offset=".54" stop-color="#9d433c"/><stop offset="1" stop-color="#e18053"/>
+    </linearGradient>
+    <linearGradient id="hair" x2="1" y2=".6">
+      <stop stop-color="#201521"/><stop offset=".65" stop-color="#1a111c"/><stop offset=".83" stop-color="#3b1b23"/><stop offset="1" stop-color="#a14224"/>
+    </linearGradient>
+    <linearGradient id="knit" x2=".96" y2=".3">
+      <stop stop-color="#181623"/><stop offset=".44" stop-color="#2c2532"/><stop offset=".83" stop-color="#45303b"/><stop offset="1" stop-color="#8f4939"/>
+    </linearGradient>
+    <linearGradient id="fall" x2="0" y2="1">
+      <stop stop-color="#080815" stop-opacity=".35"/><stop offset=".35" stop-color="#181121" stop-opacity="0"/><stop offset=".58" stop-color="#100e1d" stop-opacity="0"/><stop offset="1" stop-color="#0b0a16" stop-opacity=".7"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="540" height="960" fill="url(#room)"/>
+  <g filter="url(#blur)">
+    <path fill="#150f1b" d="M0 0h186v603H0z"/>
+    <g stroke-width="15">
+      <path stroke="#643335" d="M6 173V65m28 110V49m72 127L84 69M10 353V221m95 95 24-109M73 500V369"/>
+      <path stroke="#92503b" d="M54 175V33m78 140V57M52 311 30 195m42 107v-88M9 507V376"/>
+      <path stroke="#332637" d="M79 175V45m72 127V76M91 355V201M39 505v-99"/>
+    </g>
+    <path stroke="#422532" stroke-width="24" d="M0 179h180M0 341h180M0 500h180"/>
+    <path stroke="#9b4c32" stroke-width="4" d="M0 166h180M0 329h180m-180 159h180"/>
+    <path fill="#57302c" d="M341 0h199v248L341 109z"/>
+    <path stroke="#955032" stroke-width="18" d="m385-12 159 97M346 14l198 118M369 74l175 104"/>
+    <circle cx="475" cy="300" r="244" fill="url(#light)"/>
+    <path fill="#9c522f" d="M477 332h15v224h-15z"/>
+    <path fill="#572b28" d="M399 605q14-59 79-59h10q68 0 78 59"/>
+    <path fill="url(#shade)" d="M379 385q24-93 51-159 63-13 104 0l52 159q-89 19-207 0"/>
+    <path fill="#ffe8a5" d="M378 383q95-13 212 0-115 21-212 0"/>
+    <circle cx="460" cy="385" r="100" fill="url(#light)"/>
+    <path stroke="#2b1720" stroke-width="28" d="M0 596h540"/>
+  </g>
+  <!-- Hair, neck and shoulders -->
+  <path fill="url(#hair)" d="M264 121C158 87 117 173 111 264 104 375 53 405 70 485c18 76-39 73-51 138l460 48q33-71-18-130c-46-54-3-109-28-169-24-57-12-145-53-210-26-41-75-67-116-41Z"/>
+  <path stroke="#fc9d53" stroke-width="4" d="M327 114c85 39 76 152 94 217 13 45 22 56 11 111-19 96 60 108 44 167"/>
+  <path stroke="#b85935" stroke-width="3" d="M368 139c48 32 38 127 55 169 23 58 32 75 24 133-9 67 26 84 30 107"/>
+  <path fill="url(#neck)" d="M212 360q21 95-32 145l72 135 122-118q-64-39-44-163Z"/>
+  <path fill="#5f2631" d="M211 392q16 59-17 96l48 33 86-95Z"/>
+  <path fill="url(#knit)" d="M0 960V673q2-128 74-150l80-32 28-26q88 66 166-1l32 27 92 31q62 17 68 126v312Z"/>
+  <path fill="#151422" d="m135 491 56-53q47 62 146 18l44 52q-9 25-36 48-91 46-148-3Z"/>
+  <path fill="#473240" d="M193 459q70 47 147 3l15 48q-66 30-151 2Z"/>
+  <path stroke="#855045" stroke-width="2" d="M208 480q67 32 130-3m-99 51q67 11 108-16m31-23 84 31q58 19 63 74"/>
+  <path fill="#161322" d="M0 960V758q59-31 101-122l-21 90 37 111-8 123m431-281q-65 11-93-77l21 138-46 220h118Z"/>
+  <path stroke="#ffaf64" stroke-width="4" d="M422 503q72 11 96 54 14 27 18 82"/>
+  <!-- Face -->
+  <path fill="#bd634b" d="M168 299q-20-16-16 11 8 48 40 47l-3-53m160-6q31-33 29 3-7 51-35 56Z"/>
+  <path fill="url(#skin)" d="M170 258q17-95 101-96c69 0 107 47 100 107-10 86-19 120-69 157-16 12-34 24-56 12-69-36-93-107-76-180Z"/>
+  <path fill="#753039" opacity=".7" d="M177 330q-10-50 20-58l30-4q7-8-4-26c37-5 56-18 71-55l-98-4-34 88Z"/>
+  <path fill="#ad4a43" d="M176 330q16 35 51 44c-27-19-26-42-16-52Z"/>
+  <path fill="#e1855b" d="m284 311 10 43-13 10-19-11Z"/>
+  <path fill="#ac4d3e" d="M267 290q3 24-16 61l13 12 13 1-10-11Z"/>
+  <path stroke="#72313a" stroke-width="3" stroke-linecap="round" d="M246 357q7-3 15 3m15 1q9-7 13-4"/>
+  <path stroke="#ffbc84" stroke-width="3" stroke-linecap="round" d="M279 325q1 13 5 19"/>
+  <path fill="#f6a46f" d="M306 334q31-4 46-13-12 24-46 13"/>
+  <path fill="#48202a" d="M186 278q11-21 54-7l12 9q-39-10-66-2m102-1q25-15 50-13l11 10q-24-5-60 9Z"/>
+  <path fill="#9c493d" d="M198 304q19-29 53-2-32-11-53 2m93-4q34-29 51-2-25-8-51 2"/>
+  <path fill="#f5c69e" d="M200 307q23-19 49 1-24 15-49-1m92-1q27-21 48-4-21 18-48 4"/>
+  <path fill="#321926" d="M215 302a10 10 0 1 0 19 0q-10-6-19 0m91-1a10 10 0 1 0 19-1q-11-5-19 1"/>
+  <path fill="#211525" d="M193 299q26 29 57 9-24-12-56-1l6-1q21-15 50 2-17-19-46-8Zm98 8q28-23 54-11l4-6q-7 20-27 20l14-8q-19-9-45 5"/>
+  <path fill="#f5c69e" d="M205 308q3-4 9-4l3 7Zm31-4 9 4-11 3Z"/>
+  <g fill="#fff2c6"><circle cx="228" cy="304" r="2.8"/><circle cx="319" cy="302" r="2.8"/></g>
+  <path fill="#8d353b" d="M233 383q12 0 26-5l9 3 9-3q14 4 26 1-23 30-57 13Z"/>
+  <path fill="#de6a55" d="M239 386q35 5 58-3-30 28-58 3"/>
+  <path stroke="#6f2d35" stroke-width="3" stroke-linecap="round" d="M232 382q30 11 72-3"/>
+  <path stroke="#ffaf81" stroke-width="2.2" stroke-linecap="round" d="M266 393q12 1 20-3"/>
+  <path stroke="#ffc280" stroke-width="3" d="M356 327q-4 42-30 74l-21 21"/>
+  <path stroke="#f7b55a" stroke-width="5" d="M161 353q-13 39 9 37 7-1 11-20m181-19q21 36-3 40-8 0-11-16"/>
+  <!-- Locks and reflected rim light -->
+  <path fill="#221420" d="M285 164c-6 47-54 66-92 79-44 16-30 59-41 92-36 98 54 140 14 212-26 49-66 52-58 123C24 598 36 538 78 475c35-52 12-131 24-197 15-87 69-213 191-151Z"/>
+  <path fill="#221420" d="M282 165q49 47 66 67c31 35 3 93 34 132 37 48-28 98 9 166 17 31 63 60 37 116 57-27 39-83 19-115-36-57 3-115-27-177-30-61-13-179-86-223q-30-18-54 3Z"/>
+  <path stroke="#633331" stroke-width="6" stroke-linecap="round" d="M253 140q-67 4-99 81m114-52q-16 32-78 53-39 13-42 62m-12 74c-13 84 65 135 9 192"/>
+  <path stroke="#9a4936" stroke-width="3" stroke-linecap="round" d="M298 137q79 10 89 137m-87-112c61 24 85 87 79 133-7 58 48 85 29 151-22 78 42 90 35 142"/>
+  <path stroke="#d67a44" stroke-width="2.5" stroke-linecap="round" d="M332 169q50 41 57 133c6 82 51 62 28 154-11 47 9 68 27 96"/>
+  <path stroke="#794538" stroke-width="2" d="M116 486q58 25 11 100M243 156q-101 12-116 158"/>
+  <rect width="540" height="960" fill="url(#fall)"/>
+  <rect width="540" height="960" opacity=".08" filter="url(#grain)"/>
+</svg>

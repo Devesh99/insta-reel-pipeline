@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Reel Studio</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/><path d="M2 10h20"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20Zm11-15 4 4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></symbol>
+    <symbol id="skip" viewBox="0 0 24 24"><path d="M5 5v14l11-7Z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 6-4v12l-6-4"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M7 21h10m-5-4v4M7 9h10m-8 4h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="guides" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M2 7h20M2 17h20M15 7v10" stroke-dasharray="3 3"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m4 2h9M3 13l2 2 3-4m4 2h9M3 20h5m4 0h9"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2"/></symbol>
+  </svg>
+
+  <header class="appbar">
+    <div class="brand"><img src="/mark.svg" alt="" width="32" height="32"><span>Reel Studio</span></div>
+    <label class="project-name">
+      <input id="title" type="text" aria-label="Reel title" placeholder="Untitled reel" maxlength="100" autocomplete="off">
+      <svg aria-hidden="true"><use href="#pen"/></svg>
+    </label>
+    <div class="actions">
+      <button id="new" title="New reel" aria-label="New reel"><svg aria-hidden="true"><use href="#plus"/></svg><span>New</span></button>
+      <button id="projects" title="Open a script or save your work" aria-label="Open or save a script"><svg aria-hidden="true"><use href="#folder"/></svg><span>Scripts</span></button>
+      <button id="kit" class="ink" title="Download your script, shot list, subtitles and posting copy" disabled><svg aria-hidden="true"><use href="#download"/></svg>Shoot kit</button>
+    </div>
+  </header>
+
+  <noscript>Reel Studio needs JavaScript. You can also plan and render from the command line.</noscript>
+  <main>
+    <section class="workspace" aria-label="Reel editor">
+      <nav role="tablist" aria-label="Edit your reel">
+        <button id="writeTab" role="tab" aria-selected="true" aria-controls="write"><span>1</span>Script</button>
+        <button id="shotsTab" role="tab" aria-selected="false" aria-controls="shots" tabindex="-1"><span>2</span>Shot list</button>
+        <button id="exportTab" role="tab" aria-selected="false" aria-controls="export" tabindex="-1"><span>3</span>Export</button>
+      </nav>
+      <div class="editor">
+        <div id="fatal" class="notice error" role="alert" hidden></div>
+        <section id="write" role="tabpanel" aria-labelledby="writeTab">
+          <div class="field">
+            <div class="row">
+              <label class="heading" id="hookLabel" for="hook">Opening card</label>
+              <div class="switch" role="group" aria-label="Which opening card to use">
+                <button id="cardA" aria-pressed="true" aria-label="Use hook A">A</button>
+                <button id="cardB" aria-pressed="false" aria-label="Use hook B">B</button>
+              </div>
+            </div>
+            <textarea id="hook" rows="2" maxlength="160" aria-describedby="hookTip" placeholder="Use your first spoken line, or write a short hook here."></textarea>
+            <textarea id="alt_hook" rows="2" maxlength="160" aria-describedby="hookTip" placeholder="Write a different opening card for the same take." hidden></textarea>
+            <div class="row hint"><span id="hookTip">Switch A/B to try a second hook on screen.</span><span id="hookCount"></span></div>
+          </div>
+
+          <div class="field">
+            <div class="row">
+              <label class="heading" for="script">Spoken script</label>
+              <button id="practice" class="small" disabled><svg aria-hidden="true"><use href="#monitor"/></svg>Rehearse</button>
+            </div>
+            <div class="script-box">
+              <textarea id="script" rows="10" maxlength="4000" required placeholder="Write what you’ll say, starting with your first sentence. Keep filming for one quiet second after the last word."></textarea>
+              <div class="row hint">
+                <span id="stats"></span>
+                <label class="wpm"><input id="wpm" type="number" value="165" min="100" max="220" step="1" aria-label="Words per minute"> wpm</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="heading" for="question">Pinned comment</label>
+            <textarea id="question" rows="2" maxlength="300" placeholder="What would you ask viewers after the last line?"></textarea>
+          </div>
+          <details>
+            <summary><svg aria-hidden="true"><use href="#adjust"/></svg>Series &amp; timing<span id="seriesHint"></span></summary>
+            <div class="pair">
+              <label>Series title<input id="series" type="text" maxlength="60" placeholder="Optional"></label>
+              <label>Title style<select id="series_italic"><option value="false">Classic serif</option><option value="true">Italic serif</option></select></label>
+            </div>
+            <label>Turning point<input id="pivot" type="text" maxlength="300" placeholder="Auto • near the middle of the script"></label>
+            <p class="hint">Paste a phrase from the script to clear the top image for eye contact at that moment.</p>
+          </details>
+        </section>
+
+        <section id="shots" role="tabpanel" aria-labelledby="shotsTab" hidden>
+          <div class="row">
+            <h1>Shot list</h1>
+            <span id="shotCount" class="hint"></span>
+          </div>
+          <p class="hint">Select a shot to preview it. Keep your face in frame for the entire take. Film extra clips in the order below.</p>
+          <details>
+            <summary><svg aria-hidden="true"><use href="#pen"/></svg>Edit visual cues</summary>
+            <label for="visuals">One idea per line, up to 24</label>
+            <textarea id="visuals" rows="6" maxlength="4400" placeholder="Rain on a window&#10;Light from a phone&#10;An empty chair"></textarea>
+          </details>
+          <ol id="shotList" aria-label="Planned shots"></ol>
+          <p class="hint">The shoot kit includes your script, shot list, subtitles and post copy.</p>
+        </section>
+
+        <section id="export" role="tabpanel" aria-labelledby="exportTab" hidden>
+          <div class="row">
+            <h1>Export a reel</h1><span class="local">On this device</span>
+          </div>
+          <p class="hint">Choose a recording of this script. Only use footage you have permission to share. Your files stay on this computer.</p>
+          <div id="renderUnavailable" class="notice error" hidden></div>
+          <div id="mediaFields">
+            <input type="file" id="source" accept=".mp4,.mov,.mkv,.webm,.m4v" hidden>
+            <button id="chooseSource" class="drop">
+              <svg aria-hidden="true"><use href="#camera"/></svg>
+              <span id="sourceName">Add your talking-head video</span><small>Drop here or choose a file</small>
+            </button>
+            <div id="sourceOptions" class="row" hidden>
+              <label class="option"><input type="checkbox" id="trim" checked>Trim long pauses</label>
+              <button class="small" id="clearSource">Remove video</button>
+            </div>
+            <p class="hint" id="sourceNote">MP4, MOV, MKV, WebM or M4V with sound. Up to 2 GB total.</p>
+            <div class="field">
+              <div class="row">
+                <label class="heading" for="broll">B-roll <small>Optional</small></label>
+                <button id="addClips" class="outline small"><svg aria-hidden="true"><use href="#plus"/></svg>Add clips</button>
+              </div>
+              <input type="file" id="broll" multiple accept=".mp4,.mov,.mkv,.webm,.m4v,.jpg,.jpeg,.png,.webp" hidden>
+              <p id="brollTip" class="hint">Add videos or photos for the top of the frame. Without them, your take fills the screen.</p>
+              <ol id="clips"></ol>
+            </div>
+            <details>
+              <summary><svg aria-hidden="true"><use href="#adjust"/></svg>Framing &amp; subtitle timing</summary>
+              <label for="focus_y">Eye position from the top <output id="eyeValue" for="focus_y">32%</output></label>
+              <input type="range" id="focus_y" min="0" max="100" step="1" value="32">
+              <p class="hint">Match eye height in the 9:16 frame before adding B-roll. Aim for 8–50% so there’s space for the card.</p>
+              <label for="words">Word timestamps <small>Optional</small></label>
+              <input type="file" id="words" accept=".json">
+              <button id="clearWords" class="small" hidden>Remove timestamps</button>
+              <p class="hint">For tighter sync, add a Whisper JSON file with word times for this recording. Otherwise timing is estimated from the script.</p>
+            </details>
+            <fieldset>
+              <legend>Video quality</legend>
+              <div class="pair">
+                <label class="option quality"><input type="radio" name="quality" value="draft" checked><span>Quick draft<small>360 × 640</small></span></label>
+                <label class="option quality"><input type="radio" name="quality" value="hd"><span>Full HD<small>1080 × 1920</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div id="jobStatus" role="status" hidden></div>
+          <section id="result" hidden>
+            <div class="row"><h2 id="resultTitle">Your export</h2><button class="small" id="watch">Watch</button></div>
+            <div class="actions">
+              <a id="downloadMP4" class="button ink" download><svg aria-hidden="true"><use href="#download"/></svg>Save MP4</a>
+              <a id="downloadKit" class="button outline" download>Timed kit</a>
+            </div>
+            <p class="hint">Save these files before stopping the local server.</p>
+            <ul class="hint" id="warnings"></ul>
+          </section>
+          <details>
+            <summary>Posting copy</summary>
+            <div class="row"><label for="caption">Caption</label><button class="small" data-copy="caption"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button></div>
+            <textarea id="caption" rows="4" readonly></textarea>
+            <div class="row"><label for="pinned">Pinned comment</label><button class="small" data-copy="pinned"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button></div>
+            <textarea id="pinned" rows="2" readonly></textarea>
+          </details>
+          <button id="compare" class="small">Compare A/B results after posting <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </section>
+      </div>
+      <footer>
+        <div role="alert" class="error" id="planError" hidden></div>
+        <div class="row">
+          <button id="review" class="small" disabled><svg aria-hidden="true"><use href="#list"/></svg><span>Review script</span></button>
+          <button id="next" class="primary" disabled><span>Plan shots</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </footer>
+    </section>
+
+    <aside id="previewHome" aria-label="Reel preview">
+      <section id="preview">
+        <div class="stage-heading row">
+          <span id="stageLabel">Storyboard preview</span>
+          <div class="actions">
+            <button id="guidelines" aria-pressed="false" aria-label="Show framing guides" title="Framing guides"><svg aria-hidden="true"><use href="#guides"/></svg></button>
+            <button id="enlarge" aria-label="Expand preview" title="Expand preview"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div class="stage">
+          <div id="frame">
+            <div id="composition" aria-hidden="true">
+              <div id="presenter"><video id="take" muted playsinline preload="metadata" hidden></video></div>
+              <div id="scene"><video id="cut" muted playsinline preload="metadata" hidden></video><img id="still" alt="" hidden></div>
+              <div id="card"></div>
+              <div id="seriesTitle"></div>
+              <div id="subtitle"></div>
+              <div id="blackout"></div>
+              <div id="guidesOverlay" hidden></div>
+            </div>
+            <video id="movie" playsinline preload="metadata" controls aria-label="Rendered MP4" hidden></video>
+          </div>
+        </div>
+        <div id="controls">
+          <div class="player">
+            <button id="playPause" aria-label="Play storyboard" disabled><svg aria-hidden="true"><use href="#play"/></svg></button>
+            <output id="position" for="seek">0:00</output>
+            <div class="scrub">
+              <div id="track" aria-hidden="true"></div>
+              <input id="seek" type="range" aria-label="Storyboard position" min="0" max="1" step="0.01" value="0" disabled>
+            </div>
+            <span id="length">0:00</span>
+            <button id="nextShot" aria-label="Next shot" title="Next shot" disabled><svg aria-hidden="true"><use href="#skip"/></svg></button>
+          </div>
+          <p class="scene-info"><span id="sceneLabel">Opening</span><span id="timing">Estimated timing</span></p>
+        </div>
+        <button id="backToPlan" hidden>Back to storyboard</button>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="projectDialog" aria-labelledby="projectsTitle">
+    <div class="row"><h1 id="projectsTitle">Scripts</h1><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <p class="hint">Save a draft to keep editing later. Script files contain text and settings only. Reattach any footage when reopening.</p>
+    <div class="actions">
+      <button id="import" class="outline"><svg aria-hidden="true"><use href="#upload"/></svg>Open JSON</button>
+      <button id="save" class="ink"><svg aria-hidden="true"><use href="#download"/></svg>Save JSON</button>
+    </div>
+    <input type="file" id="briefFile" accept=".json" hidden>
+    <div role="alert" class="error" id="loadError" hidden></div>
+    <h2>Start from a script</h2>
+    <div id="examples"></div>
+  </dialog>
+  <dialog id="checksDialog" aria-labelledby="checksTitle">
+    <div class="row"><h1 id="checksTitle">Script review</h1><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <p class="hint">Use these cues to refine your edit before recording.</p>
+    <ul id="checks"></ul>
+  </dialog>
+  <dialog id="practiceDialog" class="dark" aria-labelledby="practiceTitle">
+    <div class="row"><h1 id="practiceTitle">Rehearse</h1><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <div id="prompter"></div>
+    <div class="player">
+      <button id="readPause" aria-label="Start rehearsal"><svg aria-hidden="true"><use href="#play"/></svg></button>
+      <span id="readPosition">0:00</span>
+      <input id="readSeek" type="range" min="0" max="1" value="0" step="0.01" aria-label="Rehearsal position">
+      <span id="readLength">0:00</span>
+      <button id="restart" aria-label="Restart rehearsal">Restart</button>
+    </div>
+  </dialog>
+  <dialog id="largeDialog" class="dark" aria-label="Expanded preview"></dialog>
+  <dialog id="compareDialog" aria-labelledby="compareTitle">
+    <div class="row"><h1 id="compareTitle">Compare hooks</h1><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <p class="hint">Use two takes with the same body and similar audiences. Compare them at the same age, using your own Insights.</p>
+    <form id="compareForm">
+      <div class="pair" id="metrics"></div>
+      <button class="primary">Compare results</button>
+    </form>
+    <div id="comparison" role="status"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

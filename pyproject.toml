@@ -1,13 +1,18 @@
 [project]
 name = "insta-reel-pipeline"
-version = "0.1.0"
-description = "API-key-free Instagram Reels download, metadata, aggregation, and native-AI MCP analysis pipeline."
+version = "0.2.0"
+description = "Local Reels studio, video editor and profile analysis tools for humans and MCP clients."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=2.0.0",
     "yt-dlp>=2026.0.0",
     "pydantic>=2.0.0",
+    "imageio-ffmpeg>=0.6.0",
+    "pillow>=11.0",
+    "starlette>=1.0.0",
+    "uvicorn>=0.35.0",
+    "python-multipart>=0.0.26",
 ]
 
 [project.scripts]
@@ -23,3 +28,6 @@ dev = ["pytest>=8.0.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/insta_reel_pipeline"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "examples", "assets", "prompts", "README.md", "LICENSE", "pyproject.toml", "uv.lock", "Start Studio.cmd", "llms-install.md", "llms.txt"]

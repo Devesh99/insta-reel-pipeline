@@ -3,14 +3,38 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
 dist/
 build/
 
 # Local downloaded media & generated reports
 data/
 *.mp4
+*.m4v
+*.mov
+*.mkv
 *.webm
+*.avi
+*.m4a
+*.wav
+*.mp3
+*.part
+*.ytdl
+*.srt
+*.vtt
+*.zip
+*.dat
 *.info.json
+reels_manifest.json
+metadata_summary.json
+brief.json
+plan.json
+shoot.html
+post.txt
+script.txt
 
 # Env / secrets
 .env

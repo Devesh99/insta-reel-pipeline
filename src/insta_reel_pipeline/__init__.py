@@ -1,3 +1,3 @@
-"""API-key-free Instagram Reels download, metadata, aggregation, and MCP pipeline."""
+"""Local Reels creation, editing and analysis for humans and MCP clients."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

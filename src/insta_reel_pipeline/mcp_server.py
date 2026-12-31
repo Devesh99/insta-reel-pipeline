@@ -1,4 +1,4 @@
-"""MCPServer (mcp 2.x) for API-key-free Instagram Reels analysis."""
+"""MCP tools for planning, editing and studying reels locally."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 
 from .aggregator import aggregate_profile_stats as _aggregate
+from .creator import drafting_prompt, export_video, load_words, save_plan
 from .downloader import (
     VIDEO_EXTENSIONS,
     create_manifest as _create_manifest,
@@ -19,10 +20,62 @@ from .downloader import (
     validate_reel_id,
 )
 from .metadata import build_metadata_summary as _build_summary
+from .insights import compare_hooks as _compare_hooks
+from .planner import Brief
 from .prompts import REEL_ANALYSIS_TEMPLATE, profile_workflow_prompt
 from .report import generate_profile_report as _generate_report
 
 mcp = MCPServer("insta-reel-pipeline")
+
+
+@mcp.prompt()
+def draft_reel(idea: str, audience: str, series: str = "") -> str:
+    """Develop an original short script, two opening cards and an editable shooting brief."""
+    return drafting_prompt(idea, audience, series)
+
+
+@mcp.tool()
+def plan_reel(
+    brief: Brief,
+    data_dir: str = "",
+    words_path: str = "",
+) -> dict[str, Any]:
+    """Make a local shoot kit with timed shot list, captions, post and an editable JSON brief.
+
+    Only script (spoken words) is required. Optionally provide a local word timestamp JSON.
+    Without it the timings are rehearsal estimates. No video or account access required.
+    """
+    root = Path(data_dir).expanduser() if data_dir else default_data_dir()
+    return save_plan(brief, root, words=load_words(Path(words_path).expanduser() if words_path else None))
+
+
+@mcp.tool()
+def render_reel(
+    source: str,
+    brief: Brief,
+    broll: list[str] | None = None,
+    words_path: str = "",
+    preview: bool = True,
+    trim: bool = True,
+    data_dir: str = "",
+) -> dict[str, Any]:
+    """Edit a user-supplied local recording with optional cutaways and word timestamp JSON.
+
+    Returns an MP4 path and updated shoot kit. Draft at 360x640 first, then use preview=false
+    for 1080x1920. Only use original or licensed footage provided for editing. Never posts.
+    """
+    root = Path(data_dir).expanduser() if data_dir else default_data_dir()
+    return export_video(
+        brief, Path(source), root, broll=[Path(p) for p in broll or []],
+        words=load_words(Path(words_path).expanduser() if words_path else None),
+        preview=preview, trim=trim,
+    )
+
+
+@mcp.tool()
+def compare_hooks(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
+    """Compare Insights with reach, duration_s, avg_watch_s and optional likes, sends, window_hours per hook."""
+    return _compare_hooks(a, b)
 
 
 @mcp.prompt()
@@ -159,8 +212,12 @@ def prepare_profile(
     vid_dir = root / "videos" / handle
     manifest_path = vid_dir / "reels_manifest.json"
 
+    skipped_invalid = []
     if urls:
-        _create_manifest(profile=handle, urls=urls, data_dir=root, merge_existing=True)
+        created = _create_manifest(profile=handle, urls=urls, data_dir=root, merge_existing=True)
+        if not created["success"]:
+            return created
+        skipped_invalid = created["skipped_invalid"]
 
     if not manifest_path.exists():
         return {
@@ -179,12 +236,14 @@ def prepare_profile(
         sleep_seconds=sleep_seconds,
         cookies_from_browser=cookies_from_browser or None,
     )
+    if "failed" not in dl_result:
+        return dl_result
     summary = _build_summary(profile=handle, data_dir=root)
     listing = list_profile_videos(profile=handle, data_dir=str(root))
     unanalyzed = [v for v in listing.get("videos", []) if not v["analyzed"]]
 
     return {
-        "success": dl_result["failed"] == 0,
+        "success": dl_result["failed"] == 0 and summary["success"] and listing["success"],
         "profile": handle,
         "data_dir": str(root),
         "download_stats": {
@@ -194,6 +253,8 @@ def prepare_profile(
             "failed": dl_result["failed"],
         },
         "summary": summary,
+        "skipped_invalid": skipped_invalid,
+        "failures": [item for item in dl_result["results"] if not item["success"]],
         "already_analyzed": listing.get("analyzed_count", 0),
         "unanalyzed_videos": unanalyzed,
         "analysis_template": REEL_ANALYSIS_TEMPLATE,
@@ -201,7 +262,7 @@ def prepare_profile(
             "Inspect each video in `unanalyzed_videos` natively (use frames+audio, or frames+transcript for files >10 MB).",
             "Save each breakdown via `save_reel_analysis(profile, reel_id, content)` using `analysis_template`.",
             "Call `generate_profile_report(profile)` and `aggregate_profile_stats(profile)`.",
-            "Benchmark the creator's niche with a quick web search and return 3 concrete, data-backed action items.",
+            "Use sample sizes, missing counts and medians to suggest three tests. Draft an original brief with plan_reel.",
         ],
     }
 

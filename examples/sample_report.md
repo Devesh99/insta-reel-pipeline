@@ -1,66 +1,76 @@
-# Instagram Reels Scorecard: @thoughtswithivana
+# Instagram Reels Scorecard: City walks (fictional example)
 
-> Generated with [`insta-reel-pipeline`](https://github.com/Devesh99/insta-reel-pipeline) — **0 API keys, 0 cloud bills.**
+8 of 8 reels have a saved analysis.
 
 ## Overview
 
-| Metric | Value |
-|---|---:|
-| **Reels analyzed** | 18 / 18 |
-| **Date range** | 2026-12-15 to 2026-12-29 (~9.0 reels/week) |
-| **Total views** | 782,629 |
-| **Avg / Median views** | 43,479 / 33,450 |
-| **Min / Max views** | 151 / 162,000 |
-| **Total likes / comments** | 39,346 / 214 |
-| **Overall engagement rate** | **5.05%** |
+| Metric | Value | Reels included |
+|---|---:|---:|
+| Date range | 2026-03-02 to 2026-03-16 (~4.0 reels/week) | 8 |
+| Median length | 33.0 s | 8 |
+| Total views | 58,400 | 7 |
+| Median / mean views | 4,900 / 8,343 | 7 |
+| Total likes | 2,501 | 8 |
+| Total comments | 127 | 7 |
+| Public engagement rate | 4.24% | 6 |
 
-## Quick Takeaways
+The overall rate divides likes plus comments by views across reels with all three measurements. View summaries and rankings require positive views. A dash marks an unavailable figure.
 
-- **Top Discovery Category:** `relationships-essay` (avg **87,075 views**, 24.2 avg comments, n=4)
-- **Highest Loyalty / Engagement:** `personal-essay` (**6.09%** avg engagement, n=6)
-- **Distribution:** outlier-driven (a few hits lift the average) (avg 43,479 vs. median 33,450).
+## What to test next
 
-## Performance by Category
+1. Questions had 5,650 median views (n=4) and statements had 3,700 (n=3). Record a question and a direct claim for the same first shot. Keep the rest identical and compare average watch seconds at the same age.
+2. The median length was 33 s. Reels 30–42 s had 5,200 median views (n=3) versus 3,700 for under 30 s (n=3). Make a shorter cut by dropping one example. Compare both watch seconds and the fraction of the runtime watched on average.
+3. Test a concrete closing image against a summary line. Keep the opening fixed and compare sends per 1,000 accounts reached in your own Insights.
 
-| Category | Reels | Avg Views | Avg Likes | Avg Comments | Avg Eng % |
-|---|---:|---:|---:|---:|---:|
-| `personal-essay` | 6 | 39,498 | 2560.7 | 8.0 | 6.09% |
-| `film-analysis` | 4 | 26,852 | 1212.5 | 8.2 | 4.63% |
-| `relationships-essay` | 4 | 87,075 | 4086.2 | 24.2 | 4.46% |
-| `cinematic-vignette` | 3 | 29,917 | 927.7 | 12.0 | 2.69% |
-| `self-reflection` | 1 | 182 | 4.0 | 0.0 | 2.2% |
+> Change one element at a time. Post age, audience and topic can all affect these comparisons. Public counts alone cannot measure retention or show why a reel spread.
 
-## Top 10 Reels by Views
+## Opening and length
 
-| # | Reel | Date | Views | Likes | Comments | Eng % | Category |
-|---:|---|---|---:|---:|---:|---:|---|
-| 1 | [`DhM1e8mNB2g`](https://www.instagram.com/thoughtswithivana/reel/DhM1e8mNB2g/) | 2026-12-21 | 162,000 | 5366 | 39 | 3.34% | `relationships-essay` |
-| 2 | [`DhjR1UktQ8A`](https://www.instagram.com/thoughtswithivana/reel/DhjR1UktQ8A/) | 2026-12-29 | 121,000 | 9461 | 25 | 7.84% | `personal-essay` |
-| 3 | [`Dg-0xCpNlYx`](https://www.instagram.com/thoughtswithivana/reel/Dg-0xCpNlYx/) | 2026-12-15 | 115,000 | 9072 | 32 | 7.92% | `relationships-essay` |
-| 4 | [`DheiCCuNxrK`](https://www.instagram.com/thoughtswithivana/reel/DheiCCuNxrK/) | 2026-12-28 | 68,300 | 3769 | 15 | 5.54% | `personal-essay` |
-| 5 | [`DhRJzJMtqf3`](https://www.instagram.com/thoughtswithivana/reel/DhRJzJMtqf3/) | 2026-12-22 | 61,700 | 3140 | 18 | 5.12% | `film-analysis` |
-| 6 | [`DhMRMEuNADw`](https://www.instagram.com/thoughtswithivana/reel/DhMRMEuNADw/) | 2026-12-21 | 56,600 | 1281 | 22 | 2.3% | `relationships-essay` |
-| 7 | [`DhWLRBLy8ui`](https://www.instagram.com/thoughtswithivana/reel/DhWLRBLy8ui/) | 2026-12-24 | 54,600 | 1906 | 18 | 3.52% | `cinematic-vignette` |
-| 8 | [`DhWLEcYyNqh`](https://www.instagram.com/thoughtswithivana/reel/DhWLEcYyNqh/) | 2026-12-24 | 35,200 | 1173 | 14 | 3.37% | `film-analysis` |
-| 9 | [`DhgPb-VtRU-`](https://www.instagram.com/thoughtswithivana/reel/DhgPb-VtRU-/) | 2026-12-28 | 35,000 | 874 | 18 | 2.55% | `cinematic-vignette` |
-| 10 | [`DhRpXMjNAoN`](https://www.instagram.com/thoughtswithivana/reel/DhRpXMjNAoN/) | 2026-12-23 | 31,900 | 1062 | 6 | 3.35% | `personal-essay` |
+The opening label uses the first recorded sentence’s punctuation or an explicit note that there was no spoken hook. Unclear entries are omitted.
 
-## Top 5 Reels by Engagement Rate
+| Opening | Reels | With views | Median views | Avg views | With rate | Avg rate |
+|---|---:|---:|---:|---:|---:|---:|
+| question | 4 | 4 | 5,650 | 11,800 | 4 | 4.86% |
+| statement | 4 | 3 | 3,700 | 3,733 | 2 | 6.0% |
 
-| Reel | Date | Views | Likes | Comments | Eng % | Category |
-|---|---|---:|---:|---:|---:|---|
-| [`Dg-0xCpNlYx`](https://www.instagram.com/thoughtswithivana/reel/Dg-0xCpNlYx/) | 2026-12-15 | 115,000 | 9072 | 32 | **7.92%** | `relationships-essay` |
-| [`DhjR1UktQ8A`](https://www.instagram.com/thoughtswithivana/reel/DhjR1UktQ8A/) | 2026-12-29 | 121,000 | 9461 | 25 | **7.84%** | `personal-essay` |
-| [`DhRQBXOtAeX`](https://www.instagram.com/thoughtswithivana/reel/DhRQBXOtAeX/) | 2026-12-22 | 7,174 | 514 | 2 | **7.19%** | `personal-essay` |
-| [`DhghG9YNjzA`](https://www.instagram.com/thoughtswithivana/reel/DhghG9YNjzA/) | 2026-12-28 | 5,630 | 387 | 0 | **6.87%** | `personal-essay` |
-| [`DhgOecXtkzF`](https://www.instagram.com/thoughtswithivana/reel/DhgOecXtkzF/) | 2026-12-28 | 2,984 | 171 | 0 | **5.73%** | `personal-essay` |
+| Runtime | Reels | With views | Median views | Avg views | With rate | Avg rate |
+|---|---:|---:|---:|---:|---:|---:|
+| 30–42 s | 4 | 3 | 5,200 | 5,133 | 3 | 5.58% |
+| under 30 s | 3 | 3 | 3,700 | 4,000 | 2 | 5.74% |
+| over 42 s | 1 | 1 | 31,000 | 31,000 | 1 | 3.2% |
 
-## Bottom 5 Reels by Views
+## Performance by category
 
-| Reel | Date | Views | Likes | Comments | Eng % | Category |
-|---|---|---:|---:|---:|---:|---|
-| [`Dhex3a5t2vO`](https://www.instagram.com/thoughtswithivana/reel/Dhex3a5t2vO/) | 2026-12-28 | 151 | 3 | 0 | 1.99% | `cinematic-vignette` |
-| [`DhQ8HqVtprk`](https://www.instagram.com/thoughtswithivana/reel/DhQ8HqVtprk/) | 2026-12-22 | 182 | 4 | 0 | 2.2% | `self-reflection` |
-| [`DhgOecXtkzF`](https://www.instagram.com/thoughtswithivana/reel/DhgOecXtkzF/) | 2026-12-28 | 2,984 | 171 | 0 | 5.73% | `personal-essay` |
-| [`DhW399nxyW2`](https://www.instagram.com/thoughtswithivana/reel/DhW399nxyW2/) | 2026-12-25 | 4,168 | 188 | 0 | 4.51% | `film-analysis` |
-| [`DhghG9YNjzA`](https://www.instagram.com/thoughtswithivana/reel/DhghG9YNjzA/) | 2026-12-28 | 5,630 | 387 | 0 | 6.87% | `personal-essay` |
+**Top Discovery Category:** `parks` had 5,200 median views (n=3). This comparison requires at least two observed view counts per category.
+
+| Category | Reels | With views | Median views | Avg views | With rate | Avg rate |
+|---|---:|---:|---:|---:|---:|---:|
+| parks | 4 | 3 | 5,200 | 5,133 | 3 | 5.58% |
+| food | 3 | 3 | 3,700 | 4,000 | 2 | 5.74% |
+| trains | 1 | 1 | 31,000 | 31,000 | 1 | 3.2% |
+
+Group rates average individual reel percentages. Compare the sample sizes before drawing conclusions.
+
+## Most views
+
+| Reel | Date | Seconds | Opening | Views | Likes | Comments | Rate | Category |
+|---|---|---:|---|---:|---:|---:|---:|---|
+| `Sample6` | 2026-03-12 | 49.0 | question | 31,000 | 963 | 29 | 3.2% | trains |
+| `Sample3` | 2026-03-06 | 38.0 | question | 6,100 | 327 | 23 | 5.74% | parks |
+| `Sample1` | 2026-03-02 | 36.0 | question | 5,200 | 244 | 16 | 5.0% | parks |
+| `Sample7` | 2026-03-14 | 29.0 | question | 4,900 | 248 | 21 | 5.49% | food |
+| `Sample5` | 2026-03-10 | 31.0 | statement | 4,100 | 227 | 19 | 6.0% | parks |
+| `Sample4` | 2026-03-08 | 28.0 | statement | 3,700 | 200 | — | — | food |
+| `Sample2` | 2026-03-04 | 27.0 | statement | 3,400 | 189 | 15 | 6.0% | food |
+
+## Highest public engagement rates
+
+| Reel | Date | Seconds | Opening | Views | Likes | Comments | Rate | Category |
+|---|---|---:|---|---:|---:|---:|---:|---|
+| `Sample5` | 2026-03-10 | 31.0 | statement | 4,100 | 227 | 19 | 6.0% | parks |
+| `Sample2` | 2026-03-04 | 27.0 | statement | 3,400 | 189 | 15 | 6.0% | food |
+| `Sample3` | 2026-03-06 | 38.0 | question | 6,100 | 327 | 23 | 5.74% | parks |
+| `Sample7` | 2026-03-14 | 29.0 | question | 4,900 | 248 | 21 | 5.49% | food |
+| `Sample1` | 2026-03-02 | 36.0 | question | 5,200 | 244 | 16 | 5.0% | parks |
+
+With 3,400 views, just one more interaction changes a rate by 0.0294 percentage points.
